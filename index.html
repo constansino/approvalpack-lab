@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApprovalPack Lab</title>
+    <meta
+      name="description"
+      content="ApprovalPack Lab helps freelancers, consultants, and agencies turn a proposal into a cleaner internal-forward summary, approval email, and decision packet."
+    />
+    <meta property="og:title" content="ApprovalPack Lab" />
+    <meta
+      property="og:description"
+      content="Generate an internal approval summary, forwardable email, budget justification, and decision bullets for stalled proposals."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero__copy">
+          <p class="eyebrow">Proposal -> internal forward -> approval</p>
+          <h1>ApprovalPack Lab</h1>
+          <p class="hero__lede">
+            Turn a proposal into a cleaner internal approval packet with a forwardable email,
+            decision bullets, budget framing, and a direct ask.
+          </p>
+          <div class="hero__chips">
+            <span>Forward email</span>
+            <span>Decision bullets</span>
+            <span>Budget note</span>
+            <span>Approval ask</span>
+            <span>Fallback option</span>
+          </div>
+        </section>
+
+        <aside class="hero__card">
+          <p class="hero__card-label">Best for</p>
+          <ul>
+            <li>Manager sign-off</li>
+            <li>Procurement handoff</li>
+            <li>Founder approvals</li>
+            <li>Committee reviews</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--form">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Input</p>
+              <h2>Approval Setup</h2>
+            </div>
+            <button id="sampleButton" class="button button--ghost" type="button">Load sample</button>
+          </div>
+
+          <form id="approvalForm" class="form-grid">
+            <label class="field">
+              <span>Offer</span>
+              <input
+                id="offer"
+                name="offer"
+                type="text"
+                placeholder="Homepage rewrite plus onboarding message refresh"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Price (USD)</span>
+              <input
+                id="price"
+                name="price"
+                type="number"
+                min="0"
+                step="100"
+                placeholder="4800"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Timeline</span>
+              <input
+                id="timeline"
+                name="timeline"
+                type="text"
+                placeholder="3 weeks"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Buyer role</span>
+              <input
+                id="buyer"
+                name="buyer"
+                type="text"
+                placeholder="Head of Growth"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Approver role</span>
+              <input
+                id="approver"
+                name="approver"
+                type="text"
+                placeholder="CEO"
+                required
+              />
+            </label>
+
+            <label class="field field--wide">
+              <span>Main outcome they want</span>
+              <textarea
+                id="outcome"
+                name="outcome"
+                rows="3"
+                placeholder="Clarify positioning, improve demo quality, and reduce wasted sales conversations."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Why this matters now</span>
+              <input
+                id="urgency"
+                name="urgency"
+                type="text"
+                placeholder="They want the new homepage live before the next campaign push"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Risk of waiting</span>
+              <input
+                id="risk"
+                name="risk"
+                type="text"
+                placeholder="Another month of weak conversion quality and messaging drift"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Fallback option</span>
+              <input
+                id="fallback"
+                name="fallback"
+                type="text"
+                placeholder="Smaller phase-one rewrite of the homepage only"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="clear">Clear</option>
+                <option value="executive">Executive</option>
+                <option value="practical">Practical</option>
+                <option value="supportive">Supportive</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Build approval pack</button>
+              <button id="resetButton" class="button button--ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Output</p>
+              <h2>Approval Pack</h2>
+            </div>
+            <button id="copyButton" class="button button--ghost" type="button">Copy all</button>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <p class="card__label">Internal summary</p>
+              <p id="internalSummary" class="muted">The internal summary will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Budget note</p>
+              <p id="budgetNote" class="muted">The budget note will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Forward email</p>
+              <pre id="forwardEmail" class="output muted">The forward email will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Decision bullets</p>
+              <p id="decisionBullets" class="muted">The decision bullets will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Approval ask</p>
+              <p id="approvalAsk" class="muted">The approval ask will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Fallback path</p>
+              <pre id="fallbackPath" class="output muted">The fallback path will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Settlement wallet</p>
+              <div class="wallet-box">
+                <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+                <button id="walletButton" class="button button--ghost button--small" type="button">
+                  Copy wallet
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
